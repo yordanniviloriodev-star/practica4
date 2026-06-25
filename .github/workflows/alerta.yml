@@ -1,0 +1,25 @@
+name: Notificación de Integración Continua
+
+# 1. Definimos el evento: se activa solo al hacer push en la rama main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest # Se ejecuta en un servidor Linux virtual gratuito de GitHub
+
+    steps:
+      # Paso opcional: Descarga el código del repositorio en el servidor virtual
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      # Paso clave: Ejecuta un comando curl para enviar la notificación a ntfy.sh
+      - name: Enviar alerta a ntfy.sh
+        run: |
+          curl -H "Title: CI/CD Pipeline Exitoso" \
+               -H "Priority: high" \
+               -H "Tags: rocket,computer" \
+               -d "Se ha subido nuevo código a la rama main. ¡Integración Continua funcionando!" \
+               https://ntfy.sh/devops-itla
